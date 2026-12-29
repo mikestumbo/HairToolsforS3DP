@@ -1,0 +1,14 @@
+{
+    "include": [
+        "hair_tool",
+        "hair_tool_plugin.py",
+        "installer",
+        "tests"
+    ],
+    "extraPaths": [
+        "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\python\\modules",
+        "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\pythonsdk\\Lib\\site-packages"
+    ],
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none"
+}

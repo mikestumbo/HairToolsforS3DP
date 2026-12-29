@@ -1,0 +1,7 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "python.analysis.extraPaths": [
+        "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\python\\modules",
+        "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\pythonsdk\\Lib\\site-packages"
+    ]
+}
