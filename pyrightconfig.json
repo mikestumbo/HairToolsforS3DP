@@ -9,6 +9,6 @@
         "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\python\\modules",
         "C:\\Program Files\\Adobe\\Adobe Substance 3D Painter\\resources\\pythonsdk\\Lib\\site-packages"
     ],
-    "reportMissingImports": "none",
-    "reportMissingModuleSource": "none"
+    "pythonVersion": "3.13",
+    "pythonPlatform": "Windows"
 }
