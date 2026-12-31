@@ -1,6 +1,14 @@
 # Human Hair Tool for Substance 3D Painter
 
-Version 1.0.0
+Version 1.0.1
+
+## What's new in 1.0.1
+
+- Fixed: Load Groom now restores the groom settings to the controls, so a
+  loaded groom can be sent to Painter. Before, only the preview changed and
+  Send used whatever the controls were set to.
+- Grooms saved with 1.0.0 contain no settings. Recreate and save them again.
+- Stamp type, hair color and material settings are not stored in groom files.
 
 Human Hair Tool is a Python plugin for Adobe Substance 3D Painter that builds
 hair stamps, flyaway variants and ready-to-paint hair layers.

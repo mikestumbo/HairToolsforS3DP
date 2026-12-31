@@ -153,3 +153,4 @@ class HairCurve:
 class GroomDocument:
     name: str = "Human Hair Groom"
     curves: list[HairCurve] = field(default_factory=list)
+    settings: GroomSettings | None = None

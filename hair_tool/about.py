@@ -1,7 +1,7 @@
 """Single source for the tool's identity shown in the UI."""
 
 NAME = "Human Hair Tool"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 AUTHOR = "Mike Stumbo"
 LICENSE = "MIT License"
 DESCRIPTION = (

@@ -84,6 +84,29 @@ class GroomingTests(unittest.TestCase):
         self.assertEqual(len(restored.curves), 3)
         self.assertEqual(len(restored.curves[0].points), 12)
 
+    def test_groom_settings_round_trip_through_json(self) -> None:
+        settings = GroomSettings(
+            length=33.0, thickness=2.5, taper=0.2, density=3, curl="curled",
+            flyaways=4, flyaway_follow=False, flyaway_length=12.0,
+            flyaway_thickness=0.4, flyaway_spread=60.0, flyaway_taper=0.9,
+            flyaway_start=0.29, flyaway_broken=0.57, flyaway_split=0.58,
+        )
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "groom.json"
+            save_groom(GroomDocument(settings=settings), path)
+            restored = load_groom(path)
+
+        self.assertEqual(restored.settings, settings)
+
+    def test_groom_without_settings_still_loads(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "groom.json"
+            path.write_text('{"name": "Old", "curves": []}', encoding="utf-8")
+            restored = load_groom(path)
+
+        self.assertIsNone(restored.settings)
+
     def test_invalid_settings_are_rejected(self) -> None:
         with self.assertRaises(ValueError):
             GroomSettings(length=0.0)
@@ -161,7 +184,9 @@ class GroomingTests(unittest.TestCase):
             self.assertAlmostEqual(flyaway.radii[-1] / flyaway.radii[0], 0.5)
 
     def test_broken_flyaways_are_shorter_with_a_blunt_end(self) -> None:
-        base = dict(flyaways=20, flyaway_follow=False, flyaway_taper=0.75)
+        base = {
+            "flyaways": 20, "flyaway_follow": False, "flyaway_taper": 0.75,
+        }
         whole = generate_groom(
             self.origin, GroomSettings(flyaway_broken=0.0, **base)
         )[8:]
@@ -291,10 +316,10 @@ class GroomingTests(unittest.TestCase):
         )
 
     def test_custom_flyaways_ignore_the_strand_settings(self) -> None:
-        custom = dict(
-            flyaways=1, flyaway_follow=False,
-            flyaway_length=8.0, flyaway_thickness=0.2,
-        )
+        custom = {
+            "flyaways": 1, "flyaway_follow": False,
+            "flyaway_length": 8.0, "flyaway_thickness": 0.2,
+        }
         first = generate_groom(
             self.origin, GroomSettings(length=10, thickness=1.0, **custom)
         )[-1]

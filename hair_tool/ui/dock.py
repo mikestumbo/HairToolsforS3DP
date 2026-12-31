@@ -535,7 +535,40 @@ class HairToolDock(QtWidgets.QWidget):
             "Hair Groom (*.json)",
         )
         if path:
+            self.document.settings = self.current_settings()
             save_groom(self.document, path)
+
+    def _apply_settings_to_ui(self, settings: GroomSettings) -> None:
+        """Apply GroomSettings to all UI controls."""
+        controls = (
+            self.category, self.stamp, self.curl, self.length, self.thickness,
+            self.taper, self.density, self.flyaways, self.shine, self.dryness,
+            self.height_depth, self.color_presets, self.flip_alpha,
+            self.use_base_color, self.use_roughness, self.use_height,
+            self.flyaway_follow, self.flyaway_length, self.flyaway_thickness,
+            self.flyaway_spread, self.flyaway_taper, self.flyaway_start,
+            self.flyaway_split, self.flyaway_broken,
+        )
+        for control in controls:
+            control.blockSignals(True)
+        self.length.setValue(settings.length)
+        self.thickness.setValue(settings.thickness)
+        self.taper.setValue(settings.taper)
+        self.density.setValue(settings.density)
+        self.curl.setCurrentText(settings.curl.title())
+        self.flyaways.setValue(settings.flyaways)
+        self.flyaway_follow.setChecked(settings.flyaway_follow)
+        self.flyaway_length.setValue(settings.flyaway_length)
+        self.flyaway_thickness.setValue(settings.flyaway_thickness)
+        self.flyaway_spread.setValue(int(settings.flyaway_spread))
+        self.flyaway_taper.setValue(settings.flyaway_taper)
+        self.flyaway_start.setValue(round(settings.flyaway_start * 100))
+        self.flyaway_split.setValue(round(settings.flyaway_split * 100))
+        self.flyaway_broken.setValue(round(settings.flyaway_broken * 100))
+        for control in controls:
+            control.blockSignals(False)
+        self._update_flyaway_controls()
+        self.emit_settings()
 
     def load_document(self) -> None:
         path, _filter = QtWidgets.QFileDialog.getOpenFileName(
@@ -547,6 +580,8 @@ class HairToolDock(QtWidgets.QWidget):
         if path:
             self.document = load_groom(path)
             self.preview.set_document(self.document)
+            if self.document.settings is not None:
+                self._apply_settings_to_ui(self.document.settings)
 
     def reset_groom(self) -> None:
         groom = GroomSettings()
